@@ -1,1 +1,1 @@
-<? include ("material/cabeca.php"); ?>
+<? include ("include/cabeca.php"); ?>
