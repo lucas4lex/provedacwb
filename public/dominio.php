@@ -1,52 +1,51 @@
 <? include ("include/cabeca.php"); ?>
 
-<h1>Busca de Domínio</h1>
-<hr>
-
-<p>
-    Encontre o domínio ideal para sua empresa ou projeto.
-    Consulte a situação do registro e descubra se o endereço
-    desejado está disponível na internet.
-</p>
-
 <?php
 date_default_timezone_set('America/Sao_Paulo');
 
 $dominio = "";
 $resultado = "";
-$mensagem = "";
+$status = "";
+$link = "";
 
-if (isset($_POST['dominio'])) {
+if (isset($_POST["dominio"])) {
 
-    $dominio = strtolower(trim($_POST['dominio']));
-    $dominio = preg_replace('#^https?://#', '', $dominio);
-    $dominio = preg_replace('#^www\.#', '', $dominio);
-    $dominio = preg_replace('#[/\?#].*$#', '', $dominio);
+    $dominio = trim($_POST["dominio"]);
 
-    if (!preg_match('/^[a-z0-9.-]+\.[a-z]{2,}$/', $dominio) ||
-        strpos($dominio, '..') !== false) {
+    // Remove http://, https://, www. e caminhos
+    $dominio = preg_replace('~^https?://~i', '', $dominio);
+    $dominio = preg_replace('~^www\.~i', '', $dominio);
+    $dominio = preg_replace('~/.*$~', '', $dominio);
 
-        $resultado = "erro";
-        $mensagem = "Digite um domínio válido.";
+    $dominio = strtolower(trim($dominio));
+
+    // Validação básica do domínio
+    if (
+        empty($dominio) ||
+        !preg_match('/^[a-z0-9.-]+\.[a-z]{2,}$/i', $dominio) ||
+        strpos($dominio, '..') !== false
+    ) {
+
+        $status = "Digite um domínio válido.";
 
     } else {
 
-        if (substr($dominio, -3) == ".br") {
+        // Define o servidor RDAP
+        $extensao = strtolower(substr(strrchr($dominio, "."), 1));
+
+        if ($extensao == "br") {
             $url = "https://rdap.registro.br/domain/" . rawurlencode($dominio);
         } else {
             $url = "https://rdap.org/domain/" . rawurlencode($dominio);
         }
 
+        // Consulta RDAP
         $contexto = stream_context_create(array(
             "http" => array(
                 "method" => "GET",
-                "timeout" => 10,
+                "timeout" => 15,
                 "ignore_errors" => true,
-                "header" => "Accept: application/rdap+json\r\n"
-            ),
-            "ssl" => array(
-                "verify_peer" => true,
-                "verify_peer_name" => true
+                "header" => "User-Agent: ProvedorCWB-Dominio/1.0\r\n"
             )
         ));
 
@@ -54,116 +53,123 @@ if (isset($_POST['dominio'])) {
 
         $codigo = 0;
 
-        if (isset($http_response_header)) {
-            foreach ($http_response_header as $cabecalho) {
-                if (preg_match('/^HTTP\/[0-9.]+\s+([0-9]{3})/', $cabecalho, $parte)) {
-                    $codigo = intval($parte[1]);
-                }
+        if (isset($http_response_header[0])) {
+            if (preg_match('/\s([0-9]{3})\s/', $http_response_header[0], $matches)) {
+                $codigo = (int)$matches[1];
             }
         }
 
         if ($codigo == 200) {
-            $resultado = "registrado";
-            $mensagem = "Este domínio já está registrado.";
+
+            $status = "Este domínio já está registrado.";
+            $resultado = "REGISTRADO";
 
         } elseif ($codigo == 404) {
-            $resultado = "possivel";
-            $mensagem = "O domínio não foi encontrado no RDAP. Confirme sua disponibilidade no registrador.";
+
+            $status = "O domínio não foi encontrado no RDAP. Ele pode estar disponível para registro.";
+            $resultado = "POSSIVELMENTE DISPONÍVEL";
 
         } else {
-            $resultado = "erro";
-            $mensagem = "Não foi possível realizar a consulta. Tente novamente mais tarde.";
+
+            $status = "Não foi possível consultar o domínio no momento. Tente novamente mais tarde.";
+            $resultado = "ERRO NA CONSULTA";
+
         }
     }
 }
 ?>
 
-<form method="post" action="">
+<h1>Consulte seu Domínio</h1>
+<hr>
 
-<table width="100%" cellpadding="8" cellspacing="1">
+<p>
+    Consulte se um domínio está registrado na internet. Escolha o nome
+    ideal para seu site e verifique as informações disponíveis.
+</p>
 
-<tr bgcolor="#80FF80">
-    <td colspan="2"><b>CONSULTAR DOMÍNIO</b></td>
-</tr>
+<form method="post" action="dominio.php">
 
-<tr bgcolor="#C0FFC0">
-    <td width="30%">Digite o domínio:</td>
-    <td>
-        <input type="text" name="dominio"
-        value="<? echo htmlspecialchars($dominio, ENT_QUOTES, 'UTF-8'); ?>"
-        placeholder="exemplo.com.br"
-        style="width:95%;padding:8px;" required>
-    </td>
-</tr>
+    <table width="100%" cellpadding="8" cellspacing="0">
+        <tr>
+            <td bgcolor="#C0FFC0">
+                <b>Digite o domínio desejado:</b>
+            </td>
+        </tr>
 
-<tr bgcolor="#80FF80">
-    <td colspan="2" align="center">
-        <input type="submit" value="PESQUISAR DOMÍNIO"
-        style="padding:10px 25px;cursor:pointer;">
-    </td>
-</tr>
+        <tr>
+            <td>
+                <input
+                    type="text"
+                    name="dominio"
+                    value="<?php echo htmlspecialchars($dominio, ENT_QUOTES, 'UTF-8'); ?>"
+                    placeholder="exemplo.com.br"
+                    style="width:100%; padding:10px; box-sizing:border-box;"
+                    required
+                >
+            </td>
+        </tr>
 
-<? if ($resultado != "") { ?>
-
-<tr bgcolor="#C0FFC0">
-    <td colspan="2" align="center">
-
-        <? if ($resultado == "possivel") { ?>
-            <font color="green"><b>DOMÍNIO POSSIVELMENTE DISPONÍVEL!</b></font>
-
-        <? } elseif ($resultado == "registrado") { ?>
-            <font color="red"><b>DOMÍNIO REGISTRADO!</b></font>
-
-        <? } else { ?>
-            <font color="red"><b>ERRO NA CONSULTA!</b></font>
-        <? } ?>
-
-        <br><br>
-        <? echo htmlspecialchars($mensagem, ENT_QUOTES, 'UTF-8'); ?>
-
-        <? if ($resultado == "possivel" || $resultado == "registrado") { ?>
-            <br><br>
-            <? if (substr($dominio, -3) == ".br") { ?>
-                <a href="https://registro.br/busca-dominio/"
-                target="_blank">CONSULTAR NO REGISTRO.BR</a>
-            <? } else { ?>
-                <a href="https://lookup.icann.org/"
-                target="_blank">CONSULTAR NA ICANN</a>
-            <? } ?>
-        <? } ?>
-
-    </td>
-</tr>
-
-<? } ?>
-
-</table>
+        <tr>
+            <td>
+                <input
+                    type="submit"
+                    value="CONSULTAR DOMÍNIO"
+                    style="background:#80FF80; border:1px solid #008000; padding:10px 20px; cursor:pointer;"
+                >
+            </td>
+        </tr>
+    </table>
 
 </form>
 
-<br>
+<?php if (!empty($status)) { ?>
 
-<table width="100%" cellpadding="8">
-<tr bgcolor="#C0FFC0">
-    <td>
-        <b>EXTENSÕES DE DOMÍNIOS</b>
-        <p>
-            .com.br - Comercial brasileiro<br>
-            .com - Comercial internacional<br>
-            .net - Serviços e tecnologia<br>
-            .org - Organizações<br>
-            .info - Informações
-        </p>
-    </td>
-</tr>
-</table>
+    <hr>
+
+    <table width="100%" cellpadding="10" cellspacing="0" border="1">
+
+        <tr bgcolor="#C0FFC0">
+            <td>
+                <b>RESULTADO DA CONSULTA</b>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <b>Domínio:</b>
+                <?php echo htmlspecialchars($dominio, ENT_QUOTES, 'UTF-8'); ?>
+                <br><br>
+
+                <b>Status:</b>
+                <?php echo htmlspecialchars($resultado, ENT_QUOTES, 'UTF-8'); ?>
+                <br><br>
+
+                <?php echo htmlspecialchars($status, ENT_QUOTES, 'UTF-8'); ?>
+
+            </td>
+        </tr>
+
+    </table>
+
+    <p>
+        <a href="dominio.php">Consultar outro domínio</a>
+    </p>
+
+<?php } ?>
+
+<hr>
+
+<h2>Como funciona a consulta?</h2>
 
 <p>
-    <small>
-        A consulta utiliza informações RDAP. Um domínio não encontrado
-        não significa necessariamente que esteja disponível para registro.
-        A confirmação final deve ser feita diretamente com o registrador.
-    </small>
+    A consulta utiliza o protocolo RDAP (Registration Data Access Protocol)
+    para verificar informações públicas sobre o registro do domínio.
+</p>
+
+<p>
+    <b>Importante:</b> um domínio não encontrado no RDAP pode estar disponível,
+    mas isso não garante que ele possa ser registrado. A disponibilidade
+    definitiva deve ser confirmada diretamente com o registrador responsável.
 </p>
 
 <? include ("include/rodape.php"); ?>
