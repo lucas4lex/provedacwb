@@ -1,11 +1,60 @@
-/*CONTEÚDO*/
-.BANNER1 {background: linear-gradient(to bottom, #122140, #A49268) !important; color: #fff;width: 540px;}
-.BANNER2 {background: linear-gradient(to bottom, #A49268, #122140) !important; color: #fff;width: 540px;}
-.MEIO    {background: #fff; color: #000; margin: 5;width: 520px;text-align:left;}
-.RODAPE  {background: #122140; color: #fff; text-align: center;width: 540px;}
 
-/*CONFIGURAÇÕES GERAIS*/
-body            {font-family: tahoma; background: #003F60;font-size: 13;}
-.plano-hospedar {background: #3AB6FB; color: #fff; border:3px solid #000;}
-h1              {color: #D4AF09;}
-h2              {color: #D3B404;}
+/* CONFIGURAÇÕES GERAIS */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma;
+    background: #003F60;
+    font-size: 13px;
+}
+
+/* CONTEÚDO */
+.BANNER1 {
+    background: linear-gradient(to bottom, #122140, #A49268) !important;
+    color: #fff;
+    width: 540px;
+    max-width: 100%;
+}
+
+.BANNER2 {
+    background: linear-gradient(to bottom, #A49268, #122140) !important;
+    color: #fff;
+    width: 540px;
+    max-width: 100%;
+}
+
+.MEIO {
+    background: #fff;
+    color: #000;
+    margin: 5px 0;
+    width: 540px;
+    max-width: 100%;
+    text-align: left;
+}
+
+.RODAPE {
+    background: #122140;
+    color: #fff;
+    text-align: center;
+    width: 540px;
+    max-width: 100%;
+}
+
+/* PLANOS DE HOSPEDAGEM */
+.plano-hospedar {
+    background: #3AB6FB;
+    color: #fff;
+    border: 3px solid #000;
+    width: 100%;
+}
+
+/* TÍTULOS */
+h1 {
+    color: #D4AF09;
+}
+
+h2 {
+    color: #D3B404;
+}
