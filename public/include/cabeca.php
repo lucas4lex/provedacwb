@@ -8,7 +8,11 @@
 <META NAME="ROBOTS" CONTENT="index,follow" /><META NAME="ROBOTS" CONTENT="NOODP" />
 <META http-equiv="Revisit-After" CONTENT="15 days"  />
 <META NAME="language" CONTENT="Portuguese" /><META NAME="DISTRIBUTION" CONTENT="GLOBAL"  /><META NAME="RATING" CONTENT="General, HTML"  />
-<META NAME="Category" CONTENT="Provedor de Hospedagem em Curitiba/PR"  /><META NAME="author" CONTENT="Multipage - <? echo date("d/m/y"); ?>" />
+<META NAME="Category" CONTENT="Provedor de Hospedagem em Curitiba/PR"  /><META NAME="author" CONTENT="Multipage - <?php
+date_default_timezone_set('America/Sao_Paulo');
+
+echo date("d/m/y");
+?>" />
 <SCRIPT SRC="http://www.google-analytics.com/urchin.js" TYPE="text/javascript"></SCRIPT>
 <SCRIPT TYPE="text/javascript"> _uacct ="UA-23953957-1"; urchinTracker();</SCRIPT>
 <LINK HREF="css/1.css" REL="stylesheet" TYPE="text/css" />
