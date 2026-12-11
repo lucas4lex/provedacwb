@@ -1,5 +1,7 @@
 <? include ("include/cabeca.php"); ?>
 
+<p>Para registrar seu domínio com a extensão .br, acesse o <a href="https://registro.br/" target="_blank"><b>Registro.br</b></a>, plataforma oficial responsável pelo registro de domínios brasileiros.</p>
+
 <?php
 date_default_timezone_set('America/Sao_Paulo');
 
