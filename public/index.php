@@ -50,4 +50,4 @@
   <td bgcolor="#80FF80"><center><a href="pedido.php?id=02">CONTRATE AGORA POR R$800/<sup>mês</sup>!</a></center></td>
   <td bgcolor="#80FF80"><center><a href="pedido.php?id=03">CONTRATE AGORA POR R$1.000/<sup>mês</sup>!</a></center></td>
 </tr>
-</table>
+</table><? include ("include/rodape.php"); ?>
