@@ -1,1 +1,1 @@
-
+<? include ("include/cabeca.php"); ?>
