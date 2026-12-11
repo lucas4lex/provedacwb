@@ -8,11 +8,11 @@
 <META NAME="ROBOTS" CONTENT="index,follow" /><META NAME="ROBOTS" CONTENT="NOODP" />
 <META http-equiv="Revisit-After" CONTENT="15 days"  />
 <META NAME="language" CONTENT="Portuguese" /><META NAME="DISTRIBUTION" CONTENT="GLOBAL"  /><META NAME="RATING" CONTENT="General, HTML"  />
-<META NAME="Category" CONTENT="Provedor de Hospedagem em Curitiba/PR"  /><META NAME="author" CONTENT="SóCorretores - 17/12/10" />
+<META NAME="Category" CONTENT="Provedor de Hospedagem em Curitiba/PR"  /><META NAME="author" CONTENT="Multipage - <? echo date("d/m/y"); ?>" />
 <SCRIPT SRC="http://www.google-analytics.com/urchin.js" TYPE="text/javascript"></SCRIPT>
 <SCRIPT TYPE="text/javascript"> _uacct ="UA-23953957-1"; urchinTracker();</SCRIPT>
 <LINK HREF="css/1.css" REL="stylesheet" TYPE="text/css" />
 </HEAD><BODY><CENTER>
-<div class=BANNER1><center><FONT SIZE="7">PROVEDOR CWB</FONT></center></div>
+<div class=BANNER1><center><a href="index.php"><font color="#FFFFFF">PLANOS</font></a> | <a href="dominio.php"><font color="#FFFFFF">REGISTRE SEU DOMÍNIO</font></a> | <a href="email.php"><font color="#FFFFFF">E-MAIL</font></a><br><FONT SIZE="7">PROVEDOR CWB</FONT></center></div>
 <div class=BANNER2><center><FONT SIZE="3">PROVEDOR DE HOSPEDAGEM DE SITE EM CURITIBA</FONT></center></div>
 <div class=MEIO>
