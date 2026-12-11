@@ -15,22 +15,21 @@ body {
     background: linear-gradient(to bottom, #122140, #A49268) !important;
     color: #fff;
     width: 540px;
-    max-width: 100%;
+    max-width: 540px;
 }
 
 .BANNER2 {
     background: linear-gradient(to bottom, #A49268, #122140) !important;
     color: #fff;
     width: 540px;
-    max-width: 100%;
+    max-width: 540px;
 }
 
 .MEIO {
     background: #fff;
     color: #000;
-    margin: 5px 0;
     width: 540px;
-    max-width: 100%;
+    max-width: 540px;
     text-align: left;
 }
 
@@ -39,7 +38,7 @@ body {
     color: #fff;
     text-align: center;
     width: 540px;
-    max-width: 100%;
+    max-width: 540px;
 }
 
 /* PLANOS DE HOSPEDAGEM */
